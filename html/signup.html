@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign up / Sign in • FASTCAR Rental</title>
+  
+  <link rel="stylesheet" href="../css/signup.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><span>FAST</span><b>CAR</b> <em>RENTAL</em></a>
+    <nav>
+      <ul class="menu">
+        <li><a class="" href="about.html">About us</a></li>
+<li><a class="" href="cars.html">Cars of the month</a></li>
+<li><a class="" href="pricing.html">Pricing</a></li>
+<li><a class="" href="contact.html">Contact us</a></li>
+        <li><a class="cta" href="signup.html">Sign up / Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="auth container">
+  <div class="panel">
+    <h1>Create account</h1>
+    <form action="#">
+      <label>Full name
+        <input type="text" placeholder="A G Manoj krishna" required>
+      </label>
+      <label>Email
+        <input type="email" placeholder="name@example.com" required>
+      </label>
+      <label>Password
+        <input type="password" placeholder="••••••••" required>
+      </label>
+      <button class="btn primary" type="submit">Sign up</button>
+    </form>
+    <p class="muted">Already have an account? <a href="#signin" id="toSignIn">Sign in</a></p>
+  </div>
+
+  <div class="panel" id="signin">
+    <h1>Sign in</h1>
+    <form action="#">
+      <label>Email
+        <input type="email" placeholder="name@example.com" required>
+      </label>
+      <label>Password
+        <input type="password" placeholder="••••••••" required>
+      </label>
+      <button class="btn pill" type="submit">Sign in</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // simple scroll to sign-in anchor
+  document.getElementById('toSignIn')?.addEventListener('click', (e)=>{
+    e.preventDefault();
+    document.getElementById('signin')?.scrollIntoView({behavior:'smooth'});
+  });
+</script>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>@ FASTCAR Rental — Clear Pricing • Comfortable driving</p>
+  </div>
+</footer>
+<script src="../js/signup.js"></script>
+</body>
+</html>
