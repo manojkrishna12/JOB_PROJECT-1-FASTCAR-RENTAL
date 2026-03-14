@@ -1,0 +1,26 @@
+/* Admin small adjustments while allowing theme variables to control colors */
+
+.admin-grid{display:grid;grid-template-columns:1fr 360px;gap:22px}
+.admin-panel{padding:18px}
+.admin-form{padding:18px}
+.table{border-collapse:collapse}
+.table th,.table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+.btn.small{padding:6px 8px;font-size:13px;border-radius:6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 30px rgba(16,24,40,0.06)}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+.form-group input,.form-group textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--ink);font-size:14px}
+
+/* Admin login specific styles */
+.admin-login .login-grid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:start}
+.admin-login .login-hero{padding:12px 4px}
+.admin-login .login-hero .display{font-size:72px;color:var(--brand-yellow);margin:0 0 8px}
+.admin-login .login-hero .muted{max-width:520px}
+.admin-login .login-help{margin-top:14px;color:var(--muted);list-style:disc;padding-left:18px}
+.login-card{padding:22px}
+.form-actions{display:flex;gap:12px;margin-top:8px}
+.btn.primary{background:linear-gradient(90deg,var(--brand-blue),#0b63b8);color:white;border:none}
+.btn.ghost{background:transparent;border:1px solid var(--border)}
+
+@media(max-width:980px){.admin-login .login-grid{grid-template-columns:1fr;}.admin-login .login-hero .display{font-size:48px}}
+

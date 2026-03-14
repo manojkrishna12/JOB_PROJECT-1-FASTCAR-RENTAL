@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login • FASTCAR Rental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
+  <style>
+    .admin-login-section {
+      min-height: calc(100vh - 70px);
+      display: flex; align-items: center;
+      padding: 48px 0; position: relative; overflow: hidden;
+    }
+    .admin-login-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, var(--border) 1.2px, transparent 1.2px);
+      background-size: 30px 30px; opacity: 0.8; pointer-events: none;
+    }
+    .admin-login-section::after {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, rgba(242,195,53,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .login-inner {
+      width: min(1000px, 94%); margin: auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center; position: relative; z-index: 2;
+    }
+    .login-branding { animation: fadeUp 0.6s 0.1s both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .login-branding h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(50px, 6vw, 78px); line-height: 0.95; margin-bottom: 16px;
+    }
+    .login-branding h2 span { color: var(--yellow); display: block; }
+    .login-branding p { color: var(--muted); font-size: 1rem; margin-bottom: 32px; }
+    .info-list { display: flex; flex-direction: column; gap: 12px; }
+    .info-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-size: 0.88rem; font-weight: 600;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .info-item span { font-size: 1.1rem; }
+    .login-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 40px 36px;
+      box-shadow: 0 8px 40px var(--shadow-lg);
+      animation: fadeUp 0.6s 0.2s both;
+    }
+    .login-card h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(34px, 4vw, 50px); margin-bottom: 4px;
+    }
+    .login-card .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 26px; }
+    .msg-box {
+      display: none; padding: 12px 16px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 600; margin-bottom: 16px;
+    }
+    .msg-box.error   { background: #ffebee; color: #c62828; display: block; }
+    .msg-box.success { background: #e8f5e9; color: #2e7d32; display: block; }
+    [data-theme="dark"] .msg-box.error   { background: rgba(198,40,40,0.15); color: #e57373; }
+    [data-theme="dark"] .msg-box.success { background: rgba(46,125,50,0.15); color: #81c784; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--muted); margin-bottom: 7px;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap .ico {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%); font-size: 1rem; pointer-events: none;
+    }
+    .input-wrap input {
+      width: 100%; padding: 12px 14px 12px 40px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 12px; color: var(--ink);
+      font-family: 'Barlow', sans-serif; font-size: 0.93rem;
+      margin: 0; box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .input-wrap input:focus {
+      outline: none; border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(242,195,53,0.15); background: var(--card);
+    }
+    .input-wrap input::placeholder { color: var(--muted); }
+    .btn-submit {
+      width: 100%; background: var(--yellow); color: #000;
+      padding: 14px; border: none; border-radius: 99px;
+      font-family: 'Barlow', sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; margin-top: 8px;
+      box-shadow: 0 4px 18px rgba(242,195,53,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(242,195,53,0.45); }
+    .back-link { display: block; text-align: center; margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+    .back-link a { color: var(--yellow); font-weight: 700; }
+    @media (max-width: 800px) {
+      .login-inner { grid-template-columns: 1fr; gap: 36px; }
+      .login-branding { order: 2; }
+      .login-card { order: 1; padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <div class="nav-left">
+      <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+      <a class="brand" href="index.html"><span>FAST</span><b>CAR</b> <em>RENTAL</em></a>
+    </div>
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li id="authBtn"><a class="cta" href="signup.html">Sign up / Sign in</a></li>
+        <li id="userBtn" class="hidden">
+          <span id="userName" class="user-name"></span>
+          <a class="cta logout" href="#" id="logoutBtn">Logout</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="admin-login-section">
+  <div class="login-inner">
+    <div class="login-branding">
+      <div class="eyebrow">RESTRICTED ACCESS</div>
+      <h2>Admin<br><span>Portal</span></h2>
+      <p>Sign in with your admin credentials to manage the FASTCAR fleet, bookings, and messages.</p>
+      <div class="info-list">
+        <div class="info-item"><span>🔒</span> Only authorised staff can access this area</div>
+        <div class="info-item"><span>🚗</span> Manage the entire car fleet</div>
+        <div class="info-item"><span>📅</span> View all bookings and messages</div>
+      </div>
+    </div>
+    <div class="login-card">
+      <h1>Admin Login</h1>
+      <p class="sub">Enter your admin credentials to continue.</p>
+      <div class="msg-box" id="signinMessage"></div>
+      <form id="signinForm">
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-wrap">
+            <span class="ico">✉️</span>
+            <input type="email" id="signinEmail" placeholder="admin@fastcar.com" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="ico">🔒</span>
+            <input type="password" id="signinPassword" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+        </div>
+        <button class="btn-submit" type="submit">Sign In as Admin →</button>
+      </form>
+      <p class="back-link">Not admin? <a href="signup.html">Go to user sign in</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© FASTCAR Rental — Admin Panel</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/theme.js"></script>
+<script>
+  const ADMIN_EMAIL    = 'agmanojkrishna@gmail.com';
+  const ADMIN_PASSWORD = 'Manoj@1269';
+
+  document.getElementById('signinForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email    = document.getElementById('signinEmail').value.trim();
+    const password = document.getElementById('signinPassword').value;
+    const msg      = document.getElementById('signinMessage');
+    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+      msg.textContent = '✅ Access granted! Redirecting...';
+      msg.className = 'msg-box success';
+      localStorage.setItem('admin', 'true');
+      setTimeout(() => { window.location.href = 'admin.html'; }, 1400);
+    } else {
+      msg.textContent = '❌ Invalid admin credentials.';
+      msg.className = 'msg-box error';
+    }
+  });
+</script>
+</body>
+</html>

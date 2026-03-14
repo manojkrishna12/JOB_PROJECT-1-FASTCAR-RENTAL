@@ -1,118 +1,528 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Home • FASTCAR Rental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ════════════════════════════════════════
+       THEME VARIABLES — LIGHT DEFAULT / DARK
+    ════════════════════════════════════════ */
+    :root {
+      --bg:         #f8f6f1;
+      --bg2:        #ffffff;
+      --ink:        #111111;
+      --muted:      #6b7280;
+      --card:       #ffffff;
+      --border:     #e5e7eb;
+      --panel:      #f1f0ec;
+      --yellow:     #f2c335;
+      --yellow-dim: rgba(242,195,53,0.13);
+      --shadow:     rgba(0,0,0,0.07);
+      --shadow-lg:  rgba(0,0,0,0.12);
+    }
+    [data-theme="dark"] {
+      --bg:         #0c0c0e;
+      --bg2:        #111318;
+      --ink:        #f0ede8;
+      --muted:      #8a8680;
+      --card:       #161820;
+      --border:     #2a2d38;
+      --panel:      #1a1d26;
+      --yellow:     #f2c335;
+      --yellow-dim: rgba(242,195,53,0.1);
+      --shadow:     rgba(0,0,0,0.35);
+      --shadow-lg:  rgba(0,0,0,0.55);
+    }
 
-  <link rel="stylesheet" href="../css/home.css">
+    /* ════ RESET ════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Barlow', system-ui, sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+
+    /* ════ HEADER ════ */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 18px var(--shadow);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .nav {
+      width: min(1200px,94%); margin: auto;
+      display: flex; align-items: center;
+      justify-content: space-between; padding: 14px 0;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .theme-toggle {
+      background: var(--panel); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 99px; padding: 5px 12px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
+      cursor: pointer; transition: background 0.2s, color 0.2s;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .theme-toggle:hover { background: var(--yellow-dim); color: var(--ink); }
+    .brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.3rem; letter-spacing: 0.5px; }
+    .brand b { color: var(--yellow); }
+    .brand em { font-style: normal; color: var(--muted); font-size: 0.7rem; letter-spacing: 3px; margin-left: 6px; }
+    .menu { display: flex; gap: 2px; list-style: none; align-items: center; }
+    .menu a { padding: 7px 13px; border-radius: 99px; font-size: 0.88rem; font-weight: 600; color: var(--muted); transition: color 0.2s, background 0.2s; }
+    .menu a:hover { color: var(--ink); background: var(--panel); }
+    .menu a.cta { background: var(--yellow); color: #000; font-weight: 700; padding: 8px 18px; box-shadow: 0 2px 10px rgba(242,195,53,0.3); transition: transform 0.15s, box-shadow 0.15s; }
+    .menu a.cta:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(242,195,53,0.45); }
+    .menu a.logout { background: transparent !important; border: 1px solid var(--border); color: var(--muted) !important; }
+    .user-name { display: inline-block; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; font-size: 0.85rem; vertical-align: middle; }
+    #userBtn { display: flex; align-items: center; gap: 8px; }
+    .hidden { display: none !important; }
+
+    /* ════ HERO ════ */
+    .hero {
+      min-height: 88vh; display: flex; align-items: center;
+      padding: 64px 0; position: relative; overflow: hidden;
+    }
+    /* dot grid */
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, var(--border) 1.2px, transparent 1.2px);
+      background-size: 30px 30px; opacity: 0.8; pointer-events: none;
+    }
+    /* top-right yellow glow */
+    .hero::after {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(242,195,53,0.17) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      width: min(1200px,94%); margin: auto;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px; align-items: center; position: relative; z-index: 2;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--yellow-dim); border: 1px solid rgba(242,195,53,0.35);
+      color: #8a6800; padding: 6px 14px; border-radius: 99px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
+      margin-bottom: 18px;
+      animation: fadeUp 0.7s 0.0s both;
+    }
+    [data-theme="dark"] .hero-tag { color: var(--yellow); }
+    .hero-tag::before { content: ''; width: 7px; height: 7px; background: var(--yellow); border-radius: 50%; }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(70px, 8.5vw, 118px); line-height: 0.9; margin-bottom: 22px;
+      animation: fadeUp 0.7s 0.1s both;
+    }
+    .hero-title .line1 { display: block; color: var(--ink); }
+    .hero-title .line2 { display: block; color: var(--yellow); }
+    .hero-sub { color: var(--muted); font-size: 1.05rem; max-width: 420px; margin-bottom: 32px; animation: fadeUp 0.7s 0.2s both; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; animation: fadeUp 0.7s 0.3s both; }
+    .hero-stats { display: flex; gap: 36px; animation: fadeUp 0.7s 0.4s both; }
+    .hero-right { position: relative; animation: fadeUp 0.7s 0.2s both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* buttons */
+    .btn-yellow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--yellow); color: #000; padding: 13px 26px;
+      border-radius: 99px; font-weight: 700; font-size: 0.95rem;
+      box-shadow: 0 4px 18px rgba(242,195,53,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-yellow:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(242,195,53,0.45); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--border); color: var(--ink);
+      padding: 13px 26px; border-radius: 99px; font-weight: 600; font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--yellow); background: var(--yellow-dim); }
+    .btn-dark {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ink); color: var(--bg2); padding: 8px 18px;
+      border-radius: 99px; font-weight: 700; font-size: 0.82rem;
+      transition: background 0.2s, transform 0.15s, color 0.2s;
+    }
+    .btn-dark:hover { transform: scale(1.05); background: var(--yellow); color: #000; }
+
+    /* stats */
+    .stat { border-left: 3px solid var(--yellow); padding-left: 14px; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--yellow); line-height: 1; }
+    .stat-label { font-size: 0.7rem; color: var(--muted); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* hero image */
+    .hero-car-main {
+      width: 100%; border-radius: 24px; aspect-ratio: 4/3; object-fit: cover;
+      box-shadow: 0 24px 60px var(--shadow-lg); border: 1px solid var(--border);
+    }
+    .hero-car-badge {
+      position: absolute; bottom: -18px; left: -18px;
+      background: var(--yellow); color: #000; padding: 14px 18px;
+      border-radius: 16px; font-weight: 800; font-size: 0.8rem; text-align: center;
+      box-shadow: 0 8px 28px rgba(242,195,53,0.4);
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero-car-badge .big { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; display: block; line-height: 1; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+    /* ════ MARQUEE ════ */
+    .marquee-strip { background: var(--yellow); padding: 11px 0; overflow: hidden; white-space: nowrap; }
+    .marquee-track { display: inline-flex; animation: marquee 22s linear infinite; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-item { font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 2px; color: #000; padding: 0 28px; border-right: 1.5px solid rgba(0,0,0,0.12); }
+
+    /* ════ SHARED SECTION STYLES ════ */
+    .section { padding: 92px 0; }
+    .container { width: min(1200px,94%); margin: auto; }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #8a6800; font-size: 0.73rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    [data-theme="dark"] .eyebrow { color: var(--yellow); }
+    .eyebrow::before { content: '—'; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(38px,5vw,60px); color: var(--ink); line-height: 1; }
+    .section-sub { color: var(--muted); max-width: 480px; margin: 12px auto 0; }
+
+    /* ════ FLEET CARDS ════ */
+    .fleet-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .fleet-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 18px var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .fleet-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px var(--shadow-lg); border-color: var(--yellow); }
+    .fleet-img { position: relative; overflow: hidden; }
+    .fleet-img img { width: 100%; height: 210px; object-fit: cover; transition: transform 0.5s; }
+    .fleet-card:hover .fleet-img img { transform: scale(1.07); }
+    .fleet-badge { position: absolute; top: 12px; left: 12px; background: var(--yellow); color: #000; font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; padding: 4px 10px; border-radius: 99px; }
+    .fleet-body { padding: 22px; }
+    .fleet-body h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+    .fleet-body p { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    .fleet-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .fleet-tag { background: var(--panel); border: 1px solid var(--border); color: var(--muted); font-size: 0.73rem; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+    .fleet-footer { display: flex; align-items: center; justify-content: space-between; }
+    .fleet-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--yellow); line-height: 1; }
+    .fleet-price span { font-family: 'Barlow', sans-serif; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+    /* ════ WHY US ════ */
+    .why-bg { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background 0.3s; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .why-img-wrap { position: relative; }
+    .why-img-wrap img { width: 100%; border-radius: 24px; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 20px 50px var(--shadow-lg); border: 1px solid var(--border); }
+    .why-float { position: absolute; top: -18px; right: -18px; background: var(--yellow); color: #000; padding: 16px 20px; border-radius: 16px; text-align: center; font-weight: 800; box-shadow: 0 8px 28px rgba(242,195,53,0.38); }
+    .why-float .big { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; line-height: 1; }
+    .why-float .sm { font-size: 0.7rem; letter-spacing: 1px; }
+    .why-list { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .why-item { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .why-item:hover { border-color: var(--yellow); transform: translateX(5px); box-shadow: 0 4px 18px var(--shadow); }
+    .why-icon { width: 42px; height: 42px; flex-shrink: 0; background: var(--yellow-dim); border: 1px solid rgba(242,195,53,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .why-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+    .why-item p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ════ BRANDS ════ */
+    .brand-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 40px; }
+    .brand-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; height: 88px; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 3px; color: var(--muted); box-shadow: 0 2px 10px var(--shadow); transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s; }
+    .brand-card:hover { color: var(--yellow); border-color: var(--yellow); background: var(--yellow-dim); transform: translateY(-4px); }
+
+    /* ════ CTA BANNER ════ */
+    .cta-banner { background: var(--ink); padding: 96px 0; text-align: center; position: relative; overflow: hidden; transition: background 0.3s; }
+    .cta-banner::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(242,195,53,0.12) 0%, transparent 65%); pointer-events: none; }
+    .cta-banner .eyebrow { color: var(--yellow); }
+    .cta-banner .section-title { color: #ffffff; font-size: clamp(42px,6vw,70px); }
+    .cta-banner p { color: #9ca3af; font-size: 1.05rem; margin: 14px auto 38px; max-width: 500px; }
+    .cta-banner .btn-yellow { font-size: 1.05rem; padding: 15px 36px; }
+
+    /* ════ QUOTE ════ */
+    .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .quote-form { margin-top: 28px; }
+    .quote-form input, .quote-form textarea { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--ink); padding: 13px 16px; border-radius: 12px; font-family: inherit; font-size: 0.93rem; margin-bottom: 12px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .quote-form input:focus, .quote-form textarea:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(242,195,53,0.15); }
+    .quote-form textarea { min-height: 110px; resize: vertical; }
+    .quote-form input::placeholder, .quote-form textarea::placeholder { color: var(--muted); }
+    .btn-submit { width: 100%; background: var(--yellow); color: #000; padding: 14px; border: none; border-radius: 99px; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 18px rgba(242,195,53,0.3); }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(242,195,53,0.45); }
+    .quote-visuals { display: flex; flex-direction: column; gap: 16px; }
+    .quote-visuals img { width: 100%; border-radius: 16px; object-fit: cover; height: 195px; box-shadow: 0 8px 28px var(--shadow-lg); border: 1px solid var(--border); }
+
+    /* ════ FOOTER ════ */
+    .site-footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 30px 0; transition: background 0.3s; }
+    .footer-inner { width: min(1200px,94%); margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-inner p { color: var(--muted); font-size: 0.85rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--muted); font-size: 0.85rem; font-weight: 600; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--yellow); }
+
+    /* ════ SCROLL BTN ════ */
+    .scroll-btn { position: fixed; bottom: 26px; right: 26px; width: 44px; height: 44px; background: var(--yellow); color: #000; border: none; border-radius: 12px; font-size: 1rem; cursor: pointer; z-index: 50; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(242,195,53,0.4); transition: transform 0.2s, opacity 0.3s; opacity: 0; pointer-events: none; }
+    .scroll-btn.visible { opacity: 1; pointer-events: all; }
+    .scroll-btn:hover { transform: translateY(-3px); }
+
+    /* ════ SCROLL REVEAL ════ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ════ RESPONSIVE ════ */
+    @media (max-width: 900px) {
+      .hero-inner, .why-grid, .quote-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-right { order: -1; }
+      .fleet-grid { grid-template-columns: 1fr 1fr; }
+      .brand-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 580px) {
+      .fleet-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+    }
+  </style>
 </head>
 <body>
+
+<!-- HEADER -->
 <header class="site-header">
-  <div class="container nav"> 
-    <a class="brand" href="index.html"><span>FAST</span><b>CAR</b> <em>RENTAL</em></a>
+  <div class="nav">
+    <div class="nav-left">
+      <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+      <a class="brand" href="index.html"><span>FAST</span><b>CAR</b> <em>RENTAL</em></a>
+    </div>
     <nav>
       <ul class="menu">
-        <li><a class="" href="about.html">About us</a></li>
-<li><a class="" href="cars.html">Cars of the month</a></li>
-<li><a class="" href="pricing.html">Pricing</a></li>
-<li><a class="" href="contact.html">Contact us</a></li>
-        <li><a class="cta" href="signup.html">Sign up / Sign in</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="cars.html">Cars of the month</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+        <li id="adminNavBtn"><a href="admin-login.html" style="display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:99px;font-size:0.88rem;font-weight:600;color:var(--muted);transition:color 0.2s,background 0.2s;" onmouseover="this.style.color='var(--ink)';this.style.background='var(--panel)'" onmouseout="this.style.color='var(--muted)';this.style.background=''">🔐 Admin</a></li>
+        <li id="authBtn"><a class="cta" href="signup.html">Sign up / Sign in</a></li>
+        <li id="userBtn" class="hidden">
+          <span id="userName" class="user-name"></span>
+          <a class="cta logout" href="#" id="logoutBtn">Logout</a>
+        </li>
       </ul>
     </nav>
   </div>
 </header>
 
+<!-- HERO -->
 <section class="hero">
-  <div class="container hero-inner">
-    <div class="tag">— Comfortable driving in <span>NYC</span></div>
-
-    <div class="hero-title">
-      <img src="../images/pic1.jpg" alt="Car Left" class="hero-side-car">
-      <h1 class="display">CAR<br>RENTAL</h1>
-      <img src="../images/pic2.jpg" alt="Car Right" class="hero-side-car">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">COMFORTABLE DRIVING IN NYC</div>
+      <h1 class="hero-title">
+        <span class="line1">PREMIUM</span>
+        <span class="line2">CAR RENTAL</span>
+      </h1>
+      <p class="hero-sub">Luxury and performance vehicles for every need. Clear pricing, zero surprises. Pick up anywhere in NYC.</p>
+      <div class="hero-actions">
+        <a href="cars.html" class="btn-yellow">🚗 Explore Fleet</a>
+        <a href="pricing.html" class="btn-ghost">View Pricing →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years in NYC</div></div>
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Clients</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Pickup Spots</div></div>
+      </div>
     </div>
-
-    <p class="sub">Premium vehicles. Clear pricing. Pick up anywhere in the city.</p>
-
-    <div class="hero-actions">
-      <a class="btn ghost" href="cars.html">View cars of the month</a>
+    <div class="hero-right">
+      <img src="../images/pic2.jpg" alt="Premium car" class="hero-car-main">
+      <div class="hero-car-badge">
+        <span class="big">10%</span>OFF THIS MONTH
+      </div>
     </div>
   </div>
 </section>
 
-
-<section class="segments container">
-  <article class="card">
-    <img src="../images/suv.jpg" alt="SUV">
-    <h3>SUVs</h3>
-    <p>No obstacles on your way can spoil the trip.</p>
-    <a href="pricing.html" class="btn pill">CHECK PRICING</a>
-  </article>
-
-  <article class="card">
-    <img src="../images/sportscar.jpg" alt="SPORTS CAR">
-    <h3>Sports Cars</h3>
-    <p>Feel what true speed and freedom are.</p>
-    <a href="pricing.html" class="btn pill">CHECK PRICING</a>
-  </article>
-
-  <article class="card">
-    <img src="../images/Luxurycars.jpg" alt="LUXURY CAR">
-    <h3>Luxury</h3>
-    <p>Comfortable cars for demanding clients.</p>
-    <a href="pricing.html" class="btn pill">CHECK PRICING</a>
-  </article>
-</section>
-
-<section class="about-slice container">
-  <div class="copy">
-    <div class="eyebrow">— MEET FASTCAR</div>
-    <h2>FAST CAR RENTAL</h2>
-    <h4>We do everything for you to drive with maximum comfort!</h4>
-    <p>Our company has been operating on the US car rental market for over 10 years. You can rent a car for any purpose, from a business trip to conquering roads with difficult surfaces.</p>
-    <p>We have several pick-up locations in New York so that you can take and leave the rented car in any convenient place. FASTCAR offers the most favorable conditions for car rental.</p>
-    <a href="contact.html" class="btn ghost">Contact us</a>
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">PREMIUM FLEET</span><span class="marquee-item">BMW</span><span class="marquee-item">FORD</span><span class="marquee-item">LEXUS</span><span class="marquee-item">AUDI</span><span class="marquee-item">HONDA</span><span class="marquee-item">FREE CANCELLATION</span><span class="marquee-item">24/7 SUPPORT</span><span class="marquee-item">NYC PICKUP</span><span class="marquee-item">CLEAR PRICING</span>
+    <span class="marquee-item">PREMIUM FLEET</span><span class="marquee-item">BMW</span><span class="marquee-item">FORD</span><span class="marquee-item">LEXUS</span><span class="marquee-item">AUDI</span><span class="marquee-item">HONDA</span><span class="marquee-item">FREE CANCELLATION</span><span class="marquee-item">24/7 SUPPORT</span><span class="marquee-item">NYC PICKUP</span><span class="marquee-item">CLEAR PRICING</span>
   </div>
-  <img src="../images/pic4.jpeg" alt="LAMBORGHINI">
-</section>
+</div>
 
-<section class="brands">
+<!-- FLEET -->
+<section class="section">
   <div class="container">
-    <div class="eyebrow">— TOP MANUFACTURERS</div>
-    <h2>Brands</h2>
-    <p class="muted">Our fleet includes the best cars of the following brands.</p>
-    <div class="brand-grid">
-      <div class="brand-card">FORD</div>
-      <div class="brand-card">HONDA</div>
-      <div class="brand-card">BMW</div>
-      <div class="brand-card">AUDI</div>
+    <div class="section-header reveal">
+      <div class="eyebrow">OUR FLEET</div>
+      <h2 class="section-title">Cars of the Month</h2>
+      <p class="section-sub">Book any featured car this month and get 10% off. Limited availability.</p>
+    </div>
+    <div class="fleet-grid">
+      <div class="fleet-card reveal">
+        <div class="fleet-img"><img src="../images/bmwi8.jpg" alt="BMW i8"><span class="fleet-badge">SPORTS</span></div>
+        <div class="fleet-body">
+          <h3>BMW i8</h3>
+          <p>For true speed fans. Feel the hybrid powertrain on every corner.</p>
+          <div class="fleet-meta"><span class="fleet-tag">⚡ Hybrid</span><span class="fleet-tag">👤 2 seats</span><span class="fleet-tag">⚙️ Auto</span></div>
+          <div class="fleet-footer"><div class="fleet-price">$250 <span>/ day</span></div><a href="cars.html" class="btn-dark">Book Now</a></div>
+        </div>
+      </div>
+      <div class="fleet-card reveal">
+        <div class="fleet-img"><img src="../images/fordeverest.jpg" alt="Ford Everest"><span class="fleet-badge">SUV</span></div>
+        <div class="fleet-body">
+          <h3>Ford Everest</h3>
+          <p>Perfect for city drives and off-road adventures. Seats the whole family.</p>
+          <div class="fleet-meta"><span class="fleet-tag">⛽ Diesel</span><span class="fleet-tag">👤 7 seats</span><span class="fleet-tag">⚙️ Auto</span></div>
+          <div class="fleet-footer"><div class="fleet-price">$120 <span>/ day</span></div><a href="cars.html" class="btn-dark">Book Now</a></div>
+        </div>
+      </div>
+      <div class="fleet-card reveal">
+        <div class="fleet-img"><img src="../images/Lexus SX350.jpg" alt="Lexus SX350"><span class="fleet-badge">LUXURY</span></div>
+        <div class="fleet-body">
+          <h3>Lexus SX350</h3>
+          <p>Refined business class. Perfect for executive meetings and airport runs.</p>
+          <div class="fleet-meta"><span class="fleet-tag">⛽ Petrol</span><span class="fleet-tag">👤 5 seats</span><span class="fleet-tag">⚙️ Auto</span></div>
+          <div class="fleet-footer"><div class="fleet-price">$180 <span>/ day</span></div><a href="cars.html" class="btn-dark">Book Now</a></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="quote container">
-  <div class="left">
-    <div class="eyebrow">— SEND A REQUEST</div>
-    <h2>Need to Rent a Luxury Car?</h2>
-    <p>Complete the form below and we'll contact you as soon as possible!</p>
-    <form class="quote-form" action="#">
-      <input type="text" placeholder="Enter your full name*" required>
-      <input type="tel" placeholder="Enter your phone number*" required>
-      <input type="email" placeholder="Enter your e-mail*" required>
-      <textarea placeholder="Type your message"></textarea>
-      <button class="btn primary" type="submit">REQUEST A QUOTE</button>
-    </form>
+<!-- WHY US -->
+<section class="section why-bg">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-img-wrap reveal">
+        <img src="../images/pic4.jpeg" alt="Luxury car">
+        <div class="why-float"><div class="big">10+</div><div class="sm">YEARS IN<br>BUSINESS</div></div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">WHY FASTCAR</div>
+        <h2 class="section-title">We Drive<br>Your Comfort</h2>
+        <div class="why-list">
+          <div class="why-item"><div class="why-icon">📍</div><div><h4>3 NYC Pickup Locations</h4><p>Pick up and drop off at our Chelsea locations — wherever suits you best.</p></div></div>
+          <div class="why-item"><div class="why-icon">💰</div><div><h4>Transparent Pricing</h4><p>No hidden fees. You pay exactly what you see — by car class, not model.</p></div></div>
+          <div class="why-item"><div class="why-icon">🛡️</div><div><h4>Full Insurance Coverage</h4><p>Every rental includes basic coverage. Upgrade for full protection at checkout.</p></div></div>
+          <div class="why-item"><div class="why-icon">📞</div><div><h4>24/7 Customer Support</h4><p>Call, email, or message us any time. Our team is always ready to help.</p></div></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="right hero-car" aria-hidden="true"></div>
 </section>
 
+<!-- BRANDS -->
+<section class="section" style="background:var(--bg);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">TOP MANUFACTURERS</div>
+      <h2 class="section-title">Our Brands</h2>
+      <p class="section-sub">Only the world's most trusted and exciting automotive brands.</p>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-card reveal">FORD</div>
+      <div class="brand-card reveal">BMW</div>
+      <div class="brand-card reveal">LEXUS</div>
+      <div class="brand-card reveal">AUDI</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container reveal" style="position:relative;z-index:2;">
+    <div class="eyebrow">LIMITED TIME OFFER</div>
+    <h2 class="section-title">10% Off<br>This Month</h2>
+    <p>Sign up today and get an exclusive discount on any car of the month — no promo code needed.</p>
+    <a href="signup.html" class="btn-yellow">🚀 Claim Your Discount</a>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="section">
+  <div class="container">
+    <div class="quote-grid">
+      <div class="reveal">
+        <div class="eyebrow">GET IN TOUCH</div>
+        <h2 class="section-title">Need a<br>Custom Quote?</h2>
+        <p style="color:var(--muted);margin-top:12px;margin-bottom:0;">Fill in the form and our team will reply within a few hours with the best available rate.</p>
+        <form class="quote-form" action="#">
+          <input type="text"  placeholder="Your full name *" required>
+          <input type="tel"   placeholder="Your phone number *" required>
+          <input type="email" placeholder="Your email address *" required>
+          <textarea placeholder="Tell us what you need..."></textarea>
+          <button class="btn-submit" type="submit">Send Request →</button>
+        </form>
+      </div>
+      <div class="quote-visuals reveal">
+        <img src="../images/pic1.jpg" alt="Fleet">
+        <img src="../images/sportscar.jpg" alt="Sports car">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p>@ FASTCAR Rental — Clear Pricing • Comfortable driving</p>
+  <div class="footer-inner">
+    <p>© FASTCAR Rental — Clear Pricing • Comfortable Driving</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="signup.html">Sign In</a>
+    </div>
   </div>
 </footer>
+
 <button id="scrollTopBtn" class="scroll-btn">▲</button>
-<script src="../js/script.js"></script>
+
+<script>
+  // ── Theme toggle (persists across pages) ──
+  const html  = document.documentElement;
+  const tbtn  = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('theme') || 'light';
+  html.setAttribute('data-theme', saved);
+  tbtn.textContent = saved === 'dark' ? '☀️ Light' : '🌙 Dark';
+
+  tbtn.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    tbtn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+  });
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 90);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Scroll-to-top button ──
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', scrollY > 300));
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ── Nav: show user name or sign-in ──
+  const user = JSON.parse(localStorage.getItem('user') || 'null');
+  if (user) {
+    document.getElementById('authBtn')?.classList.add('hidden');
+    document.getElementById('userBtn')?.classList.remove('hidden');
+    const el = document.getElementById('userName');
+    if (el) el.textContent = '👤 ' + user.fullName;
+    const adminNav = document.getElementById('adminNavBtn');
+    if (adminNav) adminNav.style.display = 'none';
+  } else {
+    // user not signed in — admin nav stays visible
+  }
+  document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+    e.preventDefault(); localStorage.removeItem('user'); location.reload();
+  });
+</script>
 </body>
 </html>
